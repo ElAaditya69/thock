@@ -38,3 +38,12 @@
   backspace can return to the previous word only if it was wrong
 - Exposes correctChars and typedChars for stats.js; addWords() for endless time mode
 - Added test/input.test.js (19 tests); total 34 passing
+
+## Step 8: timed session (2026-11-16)
+- Added src/engine/session.js: TimedSession (idle -> running -> finished)
+- Clock is injected (no real timers in the engine); the first accepted key starts the clock
+- Keys after time is up are dropped; tick() ends the test even with no key press
+- Word stream tops up automatically so it never runs out; no repeats across the boundary
+- stats() gives live stats; result holds the final stats when finished
+- Added test/session.test.js (13 tests); total 47 passing
+- The engine is now complete for v0.1; next is the terminal UI
