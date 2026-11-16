@@ -47,3 +47,10 @@
 - stats() gives live stats; result holds the final stats when finished
 - Added test/session.test.js (13 tests); total 47 passing
 - The engine is now complete for v0.1; next is the terminal UI
+
+## Step 9: theme (2026-11-16)
+- Sampled colors from the author's kitty screenshot (background #202020, border gradient #76d9df -> #b198f3)
+- Added src/ui/theme.js: palette, theme roles, hexToRgb/rgbToHex/mix, fg/bg/paint/paintBg/bold, gradient
+- Roles: correct = mint, incorrect = coral, extra = red, caret/accent = teal, accent2 = lavender, untyped = dim grey
+- Added scripts/theme-demo.js and npm script demo:theme to preview the colors
+- Added test/theme.test.js (10 tests); total 57 passing
