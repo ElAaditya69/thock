@@ -11,7 +11,8 @@
     "start": "node bin/thock.js",
     "test": "node --test",
     "demo:theme": "node scripts/theme-demo.js",
-    "demo:screen": "node scripts/screen-demo.js"
+    "demo:screen": "node scripts/screen-demo.js",
+    "demo:keys": "node scripts/keys-demo.js"
   },
   "engines": {
     "node": ">=20"

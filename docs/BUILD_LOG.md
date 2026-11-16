@@ -87,3 +87,14 @@
 - The Step 10 entry above says scripts/screen-demo.js was added, but it was missing from commit 939047d
   (a terminal paste problem). It is added now in a follow-up commit.
 - Lesson: paste one block at a time and check checksums (shasum) for the long files.
+
+## Step 11: terminal lifecycle and keys (2026-11-16)
+- Added src/ui/terminal.js: parseKeys (named keys, unknown escape sequences are swallowed, never typed)
+  and Terminal (alternate screen, hidden cursor, raw input, resize events)
+- Terminal is restored on normal exit, SIGTERM (143), SIGHUP (129), SIGINT (130) and crashes;
+  on a crash the terminal is restored first so the error prints on the normal screen (exit code 1)
+- Keys named: char, backspace, ctrl-backspace (0x08), ctrl-w, alt-backspace, enter, tab, escape,
+  ctrl-c, arrows, delete, unknown
+- Added scripts/keys-demo.js and npm script demo:keys
+- Verified in a pseudo-terminal: keys parsed, Ctrl+C restores, a forced crash restores before the error prints
+- Added test/terminal.test.js (23 tests); total 96 passing
