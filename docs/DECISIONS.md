@@ -13,3 +13,8 @@
 - Optional key click sounds
 - Built-in English word list or fetched one (proposed: built-in english-200)
 - Still to check: GitHub and Homebrew name clashes for `thock`
+
+## Assumed defaults (2026-11-16, change any time)
+- v0.1 scope as proposed: time mode, wpm, raw wpm, accuracy, own theme
+- Built-in word list english-200
+- Terminal only for now; key sounds postponed

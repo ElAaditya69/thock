@@ -16,3 +16,9 @@
 ## Step 4: plan and decisions in the repo (2026-11-16)
 - Wrote docs/PLAN.md (condensed from the Claude Doc plan) and docs/DECISIONS.md
 - Wrote a short README.md
+
+## Step 5: word list and word generator (2026-11-16)
+- Added src/data/words/english-200.json (200 unique lowercase words)
+- Added src/engine/words.js: loadWordList, createRng (seedable), generateWords (no back-to-back repeats)
+- Added test/words.test.js (6 tests, all passing)
+- Recorded assumed defaults in docs/DECISIONS.md
