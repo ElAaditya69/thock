@@ -22,3 +22,11 @@
 - Added src/engine/words.js: loadWordList, createRng (seedable), generateWords (no back-to-back repeats)
 - Added test/words.test.js (6 tests, all passing)
 - Recorded assumed defaults in docs/DECISIONS.md
+
+## Step 6: stats calculations (2026-11-16)
+- Added src/engine/stats.js: wpm, rawWpm, accuracy, computeStats (pure functions)
+- Keypress event shape: { t, correct }; backspace is not an event
+- wpm uses correct characters in the final text; accuracy uses all keypresses
+- accuracy is 100 when no keys were pressed yet
+- Added test/stats.test.js (9 tests); total 15 passing
+- Commit messages no longer carry a Co-Authored-By line (user preference)
