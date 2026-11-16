@@ -12,3 +12,7 @@
 - git initialised on branch main; added .gitignore
 - package.json: ES modules ("type": "module"), bin name `thock`, scripts start/test, Node >= 20, private
 - Added src/ui/screens/.gitkeep so the empty folder is tracked
+
+## Step 4: plan and decisions in the repo (2026-11-16)
+- Wrote docs/PLAN.md (condensed from the Claude Doc plan) and docs/DECISIONS.md
+- Wrote a short README.md
