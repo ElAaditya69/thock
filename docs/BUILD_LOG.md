@@ -62,3 +62,8 @@
 - Verified in a pseudo-terminal: alternate screen and hidden cursor are restored on normal exit and on SIGTERM
 - Added test/renderer.test.js (16 tests); total 73 passing
 - Plan change: src/ui/terminal.js will be added next for lifecycle, keys and restore-on-crash (see DECISIONS.md)
+
+## Step 10 correction (2026-11-16)
+- The Step 10 entry above says scripts/screen-demo.js was added, but it was missing from commit 939047d
+  (a terminal paste problem). It is added now in a follow-up commit.
+- Lesson: paste one block at a time and check checksums (shasum) for the long files.
