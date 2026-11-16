@@ -18,3 +18,7 @@
 - v0.1 scope as proposed: time mode, wpm, raw wpm, accuracy, own theme
 - Built-in word list english-200
 - Terminal only for now; key sounds postponed
+
+## Plan change (2026-11-16)
+- Added src/ui/terminal.js (not in the first structure): screen lifecycle, raw keyboard input,
+  key parsing and restore-on-exit. renderer.js stays pure drawing helpers.

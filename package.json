@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node bin/thock.js",
     "test": "node --test",
-    "demo:theme": "node scripts/theme-demo.js"
+    "demo:theme": "node scripts/theme-demo.js",
+    "demo:screen": "node scripts/screen-demo.js"
   },
   "engines": {
     "node": ">=20"

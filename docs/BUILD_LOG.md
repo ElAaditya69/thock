@@ -54,3 +54,11 @@
 - Roles: correct = mint, incorrect = coral, extra = red, caret/accent = teal, accent2 = lavender, untyped = dim grey
 - Added scripts/theme-demo.js and npm script demo:theme to preview the colors
 - Added test/theme.test.js (10 tests); total 57 passing
+
+## Step 10: renderer (2026-11-16)
+- Added src/ui/renderer.js: escape codes, moveTo, stripAnsi, visibleLength,
+  layoutCentered (centers a block, ignores color codes), Screen (diff drawing: only changed rows)
+- Added scripts/screen-demo.js and npm script demo:screen (centered box on the alternate screen, re-centers on resize)
+- Verified in a pseudo-terminal: alternate screen and hidden cursor are restored on normal exit and on SIGTERM
+- Added test/renderer.test.js (16 tests); total 73 passing
+- Plan change: src/ui/terminal.js will be added next for lifecycle, keys and restore-on-crash (see DECISIONS.md)
