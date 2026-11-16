@@ -30,3 +30,11 @@
 - accuracy is 100 when no keys were pressed yet
 - Added test/stats.test.js (9 tests); total 15 passing
 - Commit messages no longer carry a Co-Authored-By line (user preference)
+
+## Step 7: typing input state (2026-11-16)
+- Added src/engine/input.js: TypingInput class (typed words, current word, keypress log)
+- Rules: space skips to next word (early space = mistake, space at word start ignored);
+  extra characters allowed up to 20; backspace keeps mistakes in the log;
+  backspace can return to the previous word only if it was wrong
+- Exposes correctChars and typedChars for stats.js; addWords() for endless time mode
+- Added test/input.test.js (19 tests); total 34 passing
