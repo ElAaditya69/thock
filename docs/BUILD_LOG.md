@@ -68,26 +68,6 @@
   (a terminal paste problem). It is added now in a follow-up commit.
 - Lesson: paste one block at a time and check checksums (shasum) for the long files.
 
-## Step 10 correction (2026-11-16)
-- The Step 10 entry above says scripts/screen-demo.js was added, but it was missing from commit 939047d
-  (a terminal paste problem). It is added now in a follow-up commit.
-- Lesson: paste one block at a time and check checksums (shasum) for the long files.
-
-## Step 10 correction (2026-11-16)
-- The Step 10 entry above says scripts/screen-demo.js was added, but it was missing from commit 939047d
-  (a terminal paste problem). It is added now in a follow-up commit.
-- Lesson: paste one block at a time and check checksums (shasum) for the long files.
-
-## Step 10 correction (2026-11-16)
-- The Step 10 entry above says scripts/screen-demo.js was added, but it was missing from commit 939047d
-  (a terminal paste problem). It is added now in a follow-up commit.
-- Lesson: paste one block at a time and check checksums (shasum) for the long files.
-
-## Step 10 correction (2026-11-16)
-- The Step 10 entry above says scripts/screen-demo.js was added, but it was missing from commit 939047d
-  (a terminal paste problem). It is added now in a follow-up commit.
-- Lesson: paste one block at a time and check checksums (shasum) for the long files.
-
 ## Step 11: terminal lifecycle and keys (2026-11-16)
 - Added src/ui/terminal.js: parseKeys (named keys, unknown escape sequences are swallowed, never typed)
   and Terminal (alternate screen, hidden cursor, raw input, resize events)
