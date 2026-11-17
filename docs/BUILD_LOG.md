@@ -96,3 +96,15 @@
 - Block 12d ran twice and duplicated the Step 12 log entry; the duplicate was removed
 - Added scripts/add-log.js: appends a log entry only if its heading is not there yet, so running a block twice is harmless
 - Added test/add-log.test.js (4 tests); total 119 passing
+
+## Step 13: app loop and a playable test (2026-11-17)
+- Added src/app.js: App (terminal + session + screens, 100 ms tick, keys wired to the session) and runApp()
+- Keys: characters type; Backspace removes a character; Ctrl+Backspace, Ctrl+W and Alt/Option+Backspace delete the word;
+  Tab restarts; Esc and Ctrl+C quit; Enter restarts from the results screen; other keys are ignored
+- A key pressed after time is up ends the test instead of being typed
+- Resize clears and redraws at the new size; if startup fails the terminal is restored before the error is thrown
+- Added src/ui/screens/results-screen.js: simple results (wpm, raw wpm, accuracy cut to one decimal, time, correct/wrong keys)
+- Added bin/thock.js: runs a 30 s test; refuses cleanly when not in a real terminal (exit code 1)
+- Verified in a pseudo-terminal: type, finish, results, Tab restart, Esc quit, terminal restored
+- Added test/app.test.js (14 tests) and test/results-screen.test.js (4 tests); total 137 passing
+- Run it with: npm start   (or: node bin/thock.js)
