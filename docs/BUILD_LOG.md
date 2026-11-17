@@ -91,3 +91,16 @@
 - Housekeeping: Step 10g was run three times, duplicate log entries removed (3 identical commits remain in history)
 - Still to confirm: what Ctrl+Backspace sends in kitty (key demo). The typing screen will treat
   ctrl-backspace, ctrl-w and alt-backspace as delete-word.
+
+## Step 12: typing screen (2026-11-17)
+- Added src/ui/screens/test-screen.js: renderTestScreen(session, size) returns the full-screen lines
+  (timer, live wpm and accuracy, three word lines, footer), centered; pure function of the session
+- Words wrap to a 60-column block; the current line stays on the second row once you pass the first line
+- Colors: correct = mint, wrong letter = coral (shows the letter you should have typed), extra letters = red,
+  skipped letters = coral, upcoming = dim grey; caret = teal underline (on the space when a word is complete)
+- Live accuracy is rounded down so 100% only ever means a perfect run
+- Added scripts/screen-preview.js and npm script preview:screen (prints three sample states)
+- Added test/test-screen.test.js (19 tests); total 115 passing
+- Housekeeping: Step 10g was run three times, duplicate log entries removed (3 identical commits remain in history)
+- Still to confirm: what Ctrl+Backspace sends in kitty (key demo). The typing screen will treat
+  ctrl-backspace, ctrl-w and alt-backspace as delete-word.
