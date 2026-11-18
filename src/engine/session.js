@@ -31,6 +31,7 @@ export class TimedSession {
     this.state = 'idle';
     this.startedAt = null;
     this.result = null; // set when the test finishes
+    this.samples = []; // { t, correctChars } after every change to the typed text
   }
 
   // Time used so far, never more than the duration.
@@ -67,17 +68,26 @@ export class TimedSession {
       this.startedAt = startedAt;
     }
     this.#topUp();
+    this.samples.push({ t: event.t, correctChars: this.input.correctChars });
     return event;
   }
 
   backspace() {
     if (this.state === 'finished') return false;
-    return this.input.backspace();
+    return this.#sampled(this.input.backspace());
   }
 
   deleteWord() {
     if (this.state === 'finished') return false;
-    return this.input.deleteWord();
+    return this.#sampled(this.input.deleteWord());
+  }
+
+  // Records the correct-character count after a deletion (only while running).
+  #sampled(changed) {
+    if (changed && this.state === 'running') {
+      this.samples.push({ t: this.now() - this.startedAt, correctChars: this.input.correctChars });
+    }
+    return changed;
   }
 
   // Call regularly from the UI so the test ends even if no key is pressed.
@@ -101,7 +111,7 @@ export class TimedSession {
 
   #finish() {
     this.state = 'finished';
-    const series = perSecond(this.input.events, this.durationMs);
+    const series = perSecond(this.input.events, this.durationMs, this.samples);
     this.result = {
       mode: 'time',
       durationMs: this.durationMs,

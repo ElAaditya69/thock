@@ -120,3 +120,10 @@
 - Seconds are averaged into columns when a test has more seconds than columns; a raw dot over a full bar sits on the bar instead of leaving a hole
 - Added test/graph.test.js (11 tests) and scripts/graph-preview.js; total 159 passing
 - Not on the results screen yet: that is 14c
+
+## Step 14c: full results screen (2026-11-18)
+- Results screen now shows wpm, accuracy, raw wpm and consistency, the wpm graph, time, right/wrong keys and right/wrong/extra/missed letters
+- Layout adapts: graph height 6 on 19+ rows, 4 on 17-18 rows, no graph below that, and the old compact list when narrower than 64 columns
+- The session records its correct-character count after every change to the typed text (samples), so the last point of the graph equals the headline wpm
+- Updated test/app.test.js for the two-row layout; added test/results-screen.test.js (9 tests), analysis and session tests; total 166 passing
+- Added scripts/results-preview.js: plays a made-up test and prints the screen at three sizes

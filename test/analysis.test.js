@@ -87,3 +87,13 @@ test('charBreakdown: nothing typed gives zeros', () => {
     correct: 0, incorrect: 0, extra: 0, missed: 0,
   });
 });
+
+test('perSecond with samples: wpm follows the correct characters over time, even when they drop', () => {
+  const samples = [{ t: 500, correctChars: 5 }, { t: 1500, correctChars: 10 }];
+  const s = perSecond([], 3000, samples);
+  close(s[0].wpm, 60); // 5 chars in 1 s
+  close(s[1].wpm, 60); // 10 chars in 2 s
+  close(s[2].wpm, 40); // still 10 chars, over 3 s
+  const dropped = perSecond([], 2000, [{ t: 100, correctChars: 8 }, { t: 600, correctChars: 3 }]);
+  close(dropped[0].wpm, 36); // the last sample in the second wins: 3 chars in 1 s
+});

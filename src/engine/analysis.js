@@ -5,9 +5,12 @@ const MS = 1000;
 
 // One entry per second of the test:
 //   raw: keypresses in that second alone, as wpm (spiky)
-//   wpm: correct keypresses so far, as wpm over the time so far (smooth)
+//   wpm: wpm so far, over the time so far (smooth)
+// `samples` is the session's list of { t, correctChars }, taken after every change to
+// the typed text. With it, wpm is counted exactly like the headline wpm (so the last
+// point equals the final wpm). Without it, correct keypresses are used instead.
 // The last second may be shorter than 1000 ms; it is scaled to its real length.
-export function perSecond(events, durationMs) {
+export function perSecond(events, durationMs, samples = null) {
   const seconds = Math.max(1, Math.ceil(durationMs / MS));
   const keys = new Array(seconds).fill(0);
   const correct = new Array(seconds).fill(0);
@@ -18,15 +21,23 @@ export function perSecond(events, durationMs) {
     if (e.correct) correct[i] += 1;
   }
   let correctSoFar = 0;
+  let next = 0; // index into samples
+  let chars = 0; // correct characters at the end of the current second
   return keys.map((count, i) => {
-    correctSoFar += correct[i];
     const window = Math.min(MS, durationMs - i * MS);
     const elapsed = Math.min((i + 1) * MS, durationMs);
-    return {
-      second: i + 1,
-      raw: (count * 12 * MS) / window,
-      wpm: (correctSoFar * 12 * MS) / elapsed,
-    };
+    let wpm;
+    if (samples) {
+      while (next < samples.length && samples[next].t < (i + 1) * MS) {
+        chars = samples[next].correctChars;
+        next += 1;
+      }
+      wpm = (chars * 12 * MS) / elapsed;
+    } else {
+      correctSoFar += correct[i];
+      wpm = (correctSoFar * 12 * MS) / elapsed;
+    }
+    return { second: i + 1, raw: (count * 12 * MS) / window, wpm };
   });
 }
 

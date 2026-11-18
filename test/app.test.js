@@ -101,7 +101,8 @@ test('when time runs out the results screen appears', () => {
   clock.advance(30000);
   timer.fn();
   assert.match(lastText(), /results/);
-  assert.match(lastText(), /accuracy\s+100\.0%/);
+  assert.match(lastText(), /accuracy/);
+  assert.match(lastText(), /100\.0%/);
 });
 
 test('a key that arrives after time is up ends the test instead of typing', () => {

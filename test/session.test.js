@@ -156,3 +156,14 @@ test('the final result also carries per-second numbers, consistency and a charac
   assert.equal(typeof r.consistency, 'number');
   assert.deepEqual(r.chars, { correct: 10, incorrect: 0, extra: 0, missed: 0 });
 });
+
+test('the last point of the graph numbers equals the final wpm, even with a wrong word', () => {
+  const { clock, session } = makeSession();
+  typeWord(session);
+  for (const ch of 'bbbxb ') session.press(ch); // a wrong word earns nothing
+  typeWord(session);
+  clock.advance(10000);
+  session.tick();
+  const last = session.result.perSecond.at(-1);
+  assert.ok(Math.abs(last.wpm - session.result.wpm) < 1e-9, `${last.wpm} vs ${session.result.wpm}`);
+});
