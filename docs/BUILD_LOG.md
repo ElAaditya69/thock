@@ -114,3 +114,9 @@
 - The session result now also carries perSecond, consistency and chars
 - Added test/analysis.test.js (10 tests) and one session test; total 148 passing
 - Not shown yet: the results screen and graph come in 14b and 14c
+
+## Step 14b: wpm graph (2026-11-18)
+- Added src/ui/graph.js: renderGraph draws running wpm as teal bars and raw wpm per second as lavender dots, with y labels, a baseline, time labels and a legend
+- Seconds are averaged into columns when a test has more seconds than columns; a raw dot over a full bar sits on the bar instead of leaving a hole
+- Added test/graph.test.js (11 tests) and scripts/graph-preview.js; total 159 passing
+- Not on the results screen yet: that is 14c
