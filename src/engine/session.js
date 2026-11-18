@@ -6,6 +6,7 @@
 
 import { TypingInput } from './input.js';
 import { computeStats } from './stats.js';
+import { perSecond, consistency, charBreakdown } from './analysis.js';
 import { loadWordList, generateWords } from './words.js';
 
 const INITIAL_WORDS = 50;
@@ -100,7 +101,15 @@ export class TimedSession {
 
   #finish() {
     this.state = 'finished';
-    this.result = { mode: 'time', durationMs: this.durationMs, ...this.stats() };
+    const series = perSecond(this.input.events, this.durationMs);
+    this.result = {
+      mode: 'time',
+      durationMs: this.durationMs,
+      ...this.stats(),
+      perSecond: series,
+      consistency: consistency(series.map((p) => p.raw)),
+      chars: charBreakdown(this.input),
+    };
   }
 
   #topUp() {

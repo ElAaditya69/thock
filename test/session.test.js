@@ -143,3 +143,16 @@ test('rejects a bad duration', () => {
     assert.throws(() => new TimedSession({ durationMs: bad, list: ['a', 'b'] }), TypeError);
   }
 });
+
+test('the final result also carries per-second numbers, consistency and a character breakdown', () => {
+  const { clock, session } = makeSession();
+  typeWord(session);
+  typeWord(session);
+  clock.advance(10000);
+  session.tick();
+  const r = session.result;
+  assert.equal(r.perSecond.length, 10);
+  assert.equal(r.perSecond[0].second, 1);
+  assert.equal(typeof r.consistency, 'number');
+  assert.deepEqual(r.chars, { correct: 10, incorrect: 0, extra: 0, missed: 0 });
+});

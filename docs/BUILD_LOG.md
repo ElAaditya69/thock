@@ -108,3 +108,9 @@
 - Verified in a pseudo-terminal: type, finish, results, Tab restart, Esc quit, terminal restored
 - Added test/app.test.js (14 tests) and test/results-screen.test.js (4 tests); total 137 passing
 - Run it with: npm start   (or: node bin/thock.js)
+
+## Step 14a: per-second wpm, consistency and character breakdown (2026-11-18)
+- Added src/engine/analysis.js: perSecond (raw per second, cumulative wpm), consistency (0-100, Monkeytype-style curve), charBreakdown (correct, incorrect, extra, missed)
+- The session result now also carries perSecond, consistency and chars
+- Added test/analysis.test.js (10 tests) and one session test; total 148 passing
+- Not shown yet: the results screen and graph come in 14b and 14c
