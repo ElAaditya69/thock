@@ -141,3 +141,7 @@
 - Added session.liveStats() for the web HUD (wpm, raw, accuracy, consistency or null before 2 s, streak) and a best streak in the final result
 - Added core/engine.js: the single entry the web app imports
 - Added streaks and engine tests plus analysis and session tests; total 75 passing
+
+## Step 16a: live wpm warm-up (2026-11-19)
+- session.liveStats() now reports wpm and raw as 0 for the first second, because a few keys over a fraction of a second looked like thousands of wpm in the web HUD
+- Added one test; total 76 passing

@@ -203,3 +203,15 @@ test('the final result carries the best streak', () => {
   session.tick();
   assert.equal(session.result.streak.best, 6);
 });
+
+test('liveStats: wpm and raw read 0 for the first second, then show real numbers', () => {
+  const early = makeSession();
+  typeKeys(early, 5); // 500 ms
+  assert.equal(early.session.liveStats().wpm, 0);
+  assert.equal(early.session.liveStats().raw, 0);
+
+  const later = makeSession();
+  typeKeys(later, 15); // 1500 ms
+  assert.ok(later.session.liveStats().wpm > 0);
+  assert.ok(later.session.liveStats().raw > 0);
+});

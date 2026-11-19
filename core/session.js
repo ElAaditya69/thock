@@ -117,12 +117,18 @@ export class TimedSession {
   }
 
   // Everything a live display needs while typing: the stats plus consistency and streak.
-  // Consistency is null until two whole seconds have passed (too early to mean anything).
+  // Too early to mean anything: wpm and raw read 0 for the first second (a few keys over a
+  // fraction of a second look like absurd speeds), and consistency is null until two whole
+  // seconds have passed.
   liveStats() {
     const completed = Math.floor(this.elapsedMs / 1000);
     const series = completed >= 2 ? perSecond(this.input.events, completed * 1000, this.samples) : [];
+    const stats = this.stats();
+    const warm = this.elapsedMs >= 1000;
     return {
-      ...this.stats(),
+      ...stats,
+      wpm: warm ? stats.wpm : 0,
+      raw: warm ? stats.raw : 0,
       consistency: series.length >= 2 ? consistency(series.map((p) => p.raw)) : null,
       streak: this.streak,
     };
