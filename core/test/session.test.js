@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TimedSession } from '../src/engine/session.js';
-import { createRng } from '../src/engine/words.js';
+import { TimedSession } from '../session.js';
+import { createRng } from '../words.js';
 
 function makeClock(start = 1000) {
   let t = start;

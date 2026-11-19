@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { perSecond, consistency, charBreakdown } from '../src/engine/analysis.js';
-import { TypingInput } from '../src/engine/input.js';
+import { perSecond, consistency, charBreakdown } from '../analysis.js';
+import { TypingInput } from '../input.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not close to ${b}`);
 

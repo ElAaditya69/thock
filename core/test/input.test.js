@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TypingInput, MAX_EXTRA_CHARS } from '../src/engine/input.js';
-import { computeStats } from '../src/engine/stats.js';
+import { TypingInput, MAX_EXTRA_CHARS } from '../input.js';
+import { computeStats } from '../stats.js';
 
 // Types each character of `text` at time t (ms).
 function type(input, text, t = 0) {

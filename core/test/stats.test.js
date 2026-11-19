@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { wpm, rawWpm, accuracy, computeStats } from '../src/engine/stats.js';
+import { wpm, rawWpm, accuracy, computeStats } from '../stats.js';
 
 const close = (actual, expected) =>
   assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} is not close to ${expected}`);

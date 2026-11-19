@@ -1,22 +1,8 @@
 {
   "name": "thock",
-  "version": "0.0.0",
-  "private": true,
-  "description": "A fast, advanced typing test for the terminal",
   "type": "module",
-  "bin": {
-    "thock": "bin/thock.js"
-  },
+  "private": true,
   "scripts": {
-    "start": "node bin/thock.js",
-    "test": "node --test",
-    "demo:theme": "node scripts/theme-demo.js",
-    "demo:screen": "node scripts/screen-demo.js",
-    "demo:keys": "node scripts/keys-demo.js",
-    "preview:screen": "node scripts/screen-preview.js"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "license": "MIT"
+    "test": "node --test \"core/test/*.test.js\" \"test/*.test.js\""
+  }
 }

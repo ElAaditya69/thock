@@ -127,3 +127,10 @@
 - The session records its correct-character count after every change to the typed text (samples), so the last point of the graph equals the headline wpm
 - Updated test/app.test.js for the two-row layout; added test/results-screen.test.js (9 tests), analysis and session tests; total 166 passing
 - Added scripts/results-preview.js: plays a made-up test and prints the screen at three sizes
+
+## Step 15a: engine moved to core/, terminal app retired (2026-11-19)
+- Decision: thock becomes a shared project: core/ (pure engine) + web/ (Vite) + Tauri desktop app; the terminal app is retired (it stays in git history)
+- Moved words, stats, input, session and analysis from src/engine to core/, their tests to core/test/
+- The word list is now core/data/english-200.js so it works in the browser; loadWordList reads a built-in registry instead of a file
+- Removed bin/, src/app.js, src/ui/, the empty cli and storage placeholders, and the terminal demo scripts and tests
+- npm test now runs core/test and test (63 passing)

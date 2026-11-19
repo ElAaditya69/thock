@@ -1,14 +1,19 @@
-import { readFileSync } from 'node:fs';
+// Word lists and word generation. Pure: no file access, so it runs in Node and in the browser.
+
+import english200 from './data/english-200.js';
 
 const DEFAULT_LIST = 'english-200';
+const LISTS = { 'english-200': english200 };
 
-// Reads a word list from src/data/words/<name>.json
+// Returns a built-in word list by name.
 export function loadWordList(name = DEFAULT_LIST) {
   if (!/^[a-z0-9-]+$/.test(name)) {
     throw new Error(`Invalid word list name: "${name}"`);
   }
-  const url = new URL(`../data/words/${name}.json`, import.meta.url);
-  const list = JSON.parse(readFileSync(url, 'utf8'));
+  const list = LISTS[name];
+  if (!list) {
+    throw new Error(`Unknown word list: "${name}"`);
+  }
   if (!Array.isArray(list) || list.length < 2) {
     throw new Error(`Word list "${name}" must contain at least 2 words`);
   }

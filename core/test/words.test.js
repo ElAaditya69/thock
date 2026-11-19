@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadWordList, createRng, generateWords } from '../src/engine/words.js';
+import { loadWordList, createRng, generateWords } from '../words.js';
 
 test('default word list has 200 unique lowercase words', () => {
   const list = loadWordList();
@@ -33,4 +33,8 @@ test('same seed gives the same words, different seed differs', () => {
 
 test('generateWords rejects a list that is too small', () => {
   assert.throws(() => generateWords(['only'], 5), /at least 2 words/);
+});
+
+test('an unknown word list name is refused', () => {
+  assert.throws(() => loadWordList('klingon'), /Unknown word list/);
 });
