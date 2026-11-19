@@ -134,3 +134,10 @@
 - The word list is now core/data/english-200.js so it works in the browser; loadWordList reads a built-in registry instead of a file
 - Removed bin/, src/app.js, src/ui/, the empty cli and storage placeholders, and the terminal demo scripts and tests
 - npm test now runs core/test and test (63 passing)
+
+## Step 15b: streaks, live stats and the engine door (2026-11-19)
+- Added core/streaks.js: current and best run of correct keypresses; a deleted mistake still breaks the streak
+- The session records its correct-character count after every change (samples), so the last point of the per-second wpm equals the headline wpm
+- Added session.liveStats() for the web HUD (wpm, raw, accuracy, consistency or null before 2 s, streak) and a best streak in the final result
+- Added core/engine.js: the single entry the web app imports
+- Added streaks and engine tests plus analysis and session tests; total 75 passing

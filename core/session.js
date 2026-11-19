@@ -1,12 +1,14 @@
 // One timed test (time mode): ties the word stream, the typing state and the
 // stats together. Pure logic: the clock is injected, there are no timers and no
-// screen code. The UI calls press()/backspace() on keys and tick() on a timer.
+// screen code, so it runs the same in Node and in the browser.
+// The UI calls press()/backspace() on keys and tick() on a timer.
 //
 // States: idle (nothing typed yet) -> running (first accepted key) -> finished.
 
 import { TypingInput } from './input.js';
 import { computeStats } from './stats.js';
 import { perSecond, consistency, charBreakdown } from './analysis.js';
+import { streaks } from './streaks.js';
 import { loadWordList, generateWords } from './words.js';
 
 const INITIAL_WORDS = 50;
@@ -109,6 +111,23 @@ export class TimedSession {
     });
   }
 
+  // Current streak of correct keypresses in a row, and the best one so far.
+  get streak() {
+    return streaks(this.input.events);
+  }
+
+  // Everything a live display needs while typing: the stats plus consistency and streak.
+  // Consistency is null until two whole seconds have passed (too early to mean anything).
+  liveStats() {
+    const completed = Math.floor(this.elapsedMs / 1000);
+    const series = completed >= 2 ? perSecond(this.input.events, completed * 1000, this.samples) : [];
+    return {
+      ...this.stats(),
+      consistency: series.length >= 2 ? consistency(series.map((p) => p.raw)) : null,
+      streak: this.streak,
+    };
+  }
+
   #finish() {
     this.state = 'finished';
     const series = perSecond(this.input.events, this.durationMs, this.samples);
@@ -119,6 +138,7 @@ export class TimedSession {
       perSecond: series,
       consistency: consistency(series.map((p) => p.raw)),
       chars: charBreakdown(this.input),
+      streak: this.streak,
     };
   }
 

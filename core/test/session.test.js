@@ -167,3 +167,39 @@ test('the last point of the graph numbers equals the final wpm, even with a wron
   const last = session.result.perSecond.at(-1);
   assert.ok(Math.abs(last.wpm - session.result.wpm) < 1e-9, `${last.wpm} vs ${session.result.wpm}`);
 });
+
+// Types `n` correct keys (letters, then a space at the end of each word), 100 ms apart.
+function typeKeys({ session, clock }, n) {
+  for (let i = 0; i < n; i++) {
+    const word = session.input.targetWord;
+    const at = session.input.current.length;
+    session.press(at < word.length ? word[at] : ' ');
+    clock.advance(100);
+  }
+}
+
+test('liveStats: no consistency before two whole seconds, and the streak counts correct keys', () => {
+  const t = makeSession();
+  typeKeys(t, 5);
+  const live = t.session.liveStats();
+  assert.equal(live.consistency, null);
+  assert.equal(live.streak.current, 5);
+});
+
+test('liveStats: steady typing for three seconds is 100% consistent', () => {
+  const t = makeSession();
+  typeKeys(t, 30);
+  const live = t.session.liveStats();
+  assert.ok(Math.abs(live.consistency - 100) < 1e-9, `consistency ${live.consistency}`);
+  assert.equal(live.streak.current, 30);
+});
+
+test('the final result carries the best streak', () => {
+  const { clock, session } = makeSession();
+  typeWord(session); // 6 correct keys
+  session.press('#'); // a mistake
+  typeWord(session);
+  clock.advance(10000);
+  session.tick();
+  assert.equal(session.result.streak.best, 6);
+});
