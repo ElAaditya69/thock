@@ -145,3 +145,10 @@
 ## Step 16a: live wpm warm-up (2026-11-19)
 - session.liveStats() now reports wpm and raw as 0 for the first second, because a few keys over a fraction of a second looked like thousands of wpm in the web HUD
 - Added one test; total 76 passing
+
+## Step 16: web/ scaffold with Vite (2026-11-19)
+- Added web/ (Vite, vanilla JS and CSS) as its own small package; root npm test now also runs web/test
+- web/src/main.js imports core/engine.js and runs a full 30 s test in the browser: word stream with scrolling, underline caret, live HUD (time, wpm, raw, accuracy, consistency), delete-word on Ctrl/Alt/Cmd+Backspace, Tab restarts, a plain results view with best streak and letter breakdown
+- ?time=60 in the address changes the test length (5 to 300 seconds)
+- web/src/words-view.js turns a word and what was typed into letter states (6 tests); total 82 passing
+- Styling is deliberately plain (palette variables only); the espresso design, face and HUD badges come next

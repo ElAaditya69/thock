@@ -1,0 +1,73 @@
+/* Plain first version of the look: the espresso palette is in place, the real design comes in Step 17. */
+:root {
+  --bg: #1c1815;
+  --text: #e8dec8;
+  --dim: rgba(232, 222, 200, 0.38);
+  --gold: #d8a657;
+  --wrong: #d3735f;
+  --extra: #a8483a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+#app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 8vh 24px 0;
+}
+
+#hud {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.stat { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.label { color: var(--dim); font-size: 13px; }
+.value { font-size: 28px; }
+
+#viewport {
+  height: calc(3 * 2.2rem);
+  overflow: hidden;
+}
+#words {
+  position: relative;
+  font-size: 1.5rem;
+  line-height: 2.2rem;
+  transition: transform 0.12s ease-out;
+}
+.ch.untyped { color: var(--dim); }
+.ch.correct { color: var(--text); }
+.ch.incorrect { color: var(--wrong); }
+.ch.extra { color: var(--extra); }
+.ch.missed { color: var(--dim); text-decoration: underline; text-decoration-color: var(--wrong); }
+
+#caret {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: transform 0.08s ease-out, width 0.08s ease-out;
+  pointer-events: none;
+}
+
+#hint, .hint { color: var(--dim); font-size: 13px; text-align: center; margin-top: 28px; }
+
+#result h1 { font-weight: 400; color: var(--gold); text-align: center; }
+#result-list {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 10px 32px;
+  justify-content: center;
+}
+#result-list dt { color: var(--dim); }
+#result-list dd { margin: 0; }
