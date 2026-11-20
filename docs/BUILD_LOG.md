@@ -152,3 +152,13 @@
 - ?time=60 in the address changes the test length (5 to 300 seconds)
 - web/src/words-view.js turns a word and what was typed into letter states (6 tests); total 82 passing
 - Styling is deliberately plain (palette variables only); the espresso design, face and HUD badges come next
+
+## Step 17: espresso design (2026-11-20)
+- Warm espresso look: #1c1815 background, cream text, gold timer and gold underline caret.
+- The caret stays solid while keys are coming in and blinks when you pause; the mouse pointer hides while typing.
+- Results page: one big gold wpm number with the list underneath, live numbers hidden.
+
+## Step 18: reactive face and round badges (2026-11-20)
+- New web/src/face.js: faceMood() picks calm, happy or ouch from the keypress log. It is a pure function with 6 tests (88 in total).
+- Happy (^ ^) after 10 correct keys in a row; ouch (> <) for 0.7 s after a wrong key; otherwise calm.
+- The face sits above the 4-column numbers. Accuracy and consistency got round gold badges that fill with the value.

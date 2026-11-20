@@ -132,3 +132,55 @@ body.done #hud { display: none; }
   .value { font-size: 1.5rem; }
   #result-wpm { font-size: 4.5rem; }
 }
+
+/* ---------- the face (step 18) ---------- */
+#face {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#face .eyes { font-size: 1.6rem; line-height: 1; letter-spacing: 0.1em; white-space: pre; }
+#face .eyes::before { content: '\2022  \2022'; }
+#face.happy .eyes::before { content: '^  ^'; }
+#face.ouch .eyes::before { content: '>  <'; }
+#face .mouth {
+  display: block;
+  width: 22px;
+  height: 8px;
+  border-bottom: 3px solid var(--text);
+  border-radius: 0 0 14px 14px;
+  transition: width 0.15s, height 0.15s, border-radius 0.15s;
+}
+#face.happy { border-color: var(--gold); box-shadow: 0 0 18px rgba(216, 166, 87, 0.25); }
+#face.happy .eyes { color: var(--gold); }
+#face.happy .mouth { width: 30px; height: 12px; border-color: var(--gold); }
+#face.ouch { border-color: var(--wrong); }
+#face.ouch .eyes { color: var(--wrong); }
+#face.ouch .mouth { width: 12px; height: 12px; border: 3px solid var(--wrong); border-radius: 50%; }
+body.done #face { display: none; }
+
+/* ---------- round badges on accuracy and consistency ---------- */
+.dial { display: grid; place-items: center; width: 84px; height: 84px; }
+.ring {
+  --pct: 0;
+  position: relative;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) calc(var(--pct) * 1%), var(--line) 0);
+}
+.ring::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--bg); }
+.ring .value { position: relative; font-size: 1.25rem; }
+
+@media (max-width: 640px) {
+  .dial { width: 64px; height: 64px; }
+  .ring::before { inset: 5px; }
+  .ring .value { font-size: 1rem; }
+  #face { width: 84px; height: 84px; }
+}

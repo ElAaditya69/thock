@@ -7,11 +7,16 @@
   </head>
   <body>
     <main id="app">
+      <div id="face" class="calm" aria-hidden="true">
+        <span class="eyes"></span>
+        <span class="mouth"></span>
+      </div>
+
       <header id="hud">
-        <div class="stat"><span class="label">wpm</span><span id="hud-wpm" class="value">0</span></div>
-        <div class="stat"><span class="label">raw</span><span id="hud-raw" class="value">0</span></div>
-        <div class="stat"><span class="label">accuracy</span><span id="hud-acc" class="value">100%</span></div>
-        <div class="stat"><span class="label">consistency</span><span id="hud-cons" class="value">&ndash;</span></div>
+        <div class="stat"><span class="label">wpm</span><span class="dial"><span id="hud-wpm" class="value">0</span></span></div>
+        <div class="stat"><span class="label">raw</span><span class="dial"><span id="hud-raw" class="value">0</span></span></div>
+        <div class="stat"><span class="label">accuracy</span><span id="ring-acc" class="dial ring"><span id="hud-acc" class="value">100%</span></span></div>
+        <div class="stat"><span class="label">consistency</span><span id="ring-cons" class="dial ring"><span id="hud-cons" class="value">&ndash;</span></span></div>
       </header>
 
       <section id="test">

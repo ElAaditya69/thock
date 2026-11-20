@@ -5,6 +5,7 @@
 import './style.css';
 import { TimedSession } from '../../core/engine.js';
 import { charStates } from './words-view.js';
+import { faceMood } from './face.js';
 
 // Test length: 30 seconds, or ?time=60 in the address (5 to 300).
 function readDurationMs() {
@@ -27,6 +28,9 @@ const el = {
   raw: $('hud-raw'),
   acc: $('hud-acc'),
   cons: $('hud-cons'),
+  face: $('face'),
+  ringAcc: $('ring-acc'),
+  ringCons: $('ring-cons'),
 };
 
 let session = null;
@@ -94,6 +98,9 @@ function updateHud() {
   el.raw.textContent = String(Math.round(live.raw));
   el.acc.textContent = `${Math.floor(live.accuracy)}%`;
   el.cons.textContent = live.consistency === null ? '\u2013' : `${Math.round(live.consistency)}%`;
+  el.ringAcc.style.setProperty('--pct', String(Math.floor(live.accuracy)));
+  el.ringCons.style.setProperty('--pct', String(live.consistency === null ? 0 : Math.round(live.consistency)));
+  el.face.className = faceMood(session.input.events, session.elapsedMs);
 }
 
 // Cut (not rounded) to one decimal, so 99.96% never shows as 100.0%.
