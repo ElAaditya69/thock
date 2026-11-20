@@ -184,3 +184,33 @@ body.done #face { display: none; }
   .ring .value { font-size: 1rem; }
   #face { width: 84px; height: 84px; }
 }
+
+/* ---------- rain, streak line and the pill toggles (step 19) ---------- */
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; display: none; }
+body.rain #rain { display: block; }
+#app { position: relative; z-index: 1; }
+
+#streak-line { display: none; margin: 18px 0 0; text-align: center; color: var(--dim); font-size: 0.9rem; letter-spacing: 0.08em; }
+#streak-line b { color: var(--gold); font-weight: 400; font-variant-numeric: tabular-nums; }
+body.streaks #streak-line { display: block; }
+
+#toggles { position: fixed; left: 20px; bottom: 20px; display: flex; gap: 8px; z-index: 2; }
+.pill {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.pill:hover { color: var(--text); border-color: var(--dim); }
+.pill[aria-pressed='true'] { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+body.typing .pill { opacity: 0.5; }
+
+@media (max-width: 640px) {
+  .label { font-size: 0.65rem; letter-spacing: 0.05em; }
+  #toggles { left: 14px; bottom: 14px; }
+}

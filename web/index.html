@@ -6,6 +6,7 @@
     <title>thock</title>
   </head>
   <body>
+    <canvas id="rain" aria-hidden="true"></canvas>
     <main id="app">
       <div id="face" class="calm" aria-hidden="true">
         <span class="eyes"></span>
@@ -24,6 +25,7 @@
         <div id="viewport">
           <div id="words"><div id="caret"></div></div>
         </div>
+        <p id="streak-line" aria-live="off">streak <b id="streak-now">0</b> &middot; best <b id="streak-best">0</b></p>
         <p id="hint">start typing &middot; <kbd>tab</kbd> restarts</p>
       </section>
 
@@ -36,6 +38,10 @@
         <p class="hint"><kbd>tab</kbd> or <kbd>enter</kbd> to go again</p>
       </section>
     </main>
+    <nav id="toggles">
+      <button type="button" id="toggle-rain" class="pill" aria-pressed="false" tabindex="-1">rain mode</button>
+      <button type="button" id="toggle-streaks" class="pill" aria-pressed="false" tabindex="-1">streaks</button>
+    </nav>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

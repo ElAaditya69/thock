@@ -6,6 +6,8 @@ import './style.css';
 import { TimedSession } from '../../core/engine.js';
 import { charStates } from './words-view.js';
 import { faceMood } from './face.js';
+import { createRain } from './rain.js';
+import { loadSettings, saveSettings } from './settings.js';
 
 // Test length: 30 seconds, or ?time=60 in the address (5 to 300).
 function readDurationMs() {
@@ -31,6 +33,8 @@ const el = {
   face: $('face'),
   ringAcc: $('ring-acc'),
   ringCons: $('ring-cons'),
+  streakNow: $('streak-now'),
+  streakBest: $('streak-best'),
 };
 
 let session = null;
@@ -101,6 +105,8 @@ function updateHud() {
   el.ringAcc.style.setProperty('--pct', String(Math.floor(live.accuracy)));
   el.ringCons.style.setProperty('--pct', String(live.consistency === null ? 0 : Math.round(live.consistency)));
   el.face.className = faceMood(session.input.events, session.elapsedMs);
+  el.streakNow.textContent = String(live.streak.current);
+  el.streakBest.textContent = String(live.streak.best);
 }
 
 // Cut (not rounded) to one decimal, so 99.96% never shows as 100.0%.
@@ -196,4 +202,30 @@ window.addEventListener('keydown', (e) => {
   refresh();
 });
 
+// ---------- the two pill switches (remembered between visits) ----------
+
+const rain = createRain($('rain'));
+let store = null; // browsers can refuse even the lookup of localStorage
+try { store = window.localStorage; } catch { /* stays null */ }
+const settings = loadSettings(store);
+
+function applySettings() {
+  document.body.classList.toggle('rain', settings.rain);
+  document.body.classList.toggle('streaks', settings.streaks);
+  $('toggle-rain').setAttribute('aria-pressed', String(settings.rain));
+  $('toggle-streaks').setAttribute('aria-pressed', String(settings.streaks));
+  if (settings.rain) rain.start();
+  else rain.stop();
+}
+
+for (const [id, key] of [['toggle-rain', 'rain'], ['toggle-streaks', 'streaks']]) {
+  $(id).addEventListener('click', (e) => {
+    settings[key] = !settings[key];
+    saveSettings(store, settings);
+    applySettings();
+    e.currentTarget.blur(); // keep the keyboard on the test
+  });
+}
+
+applySettings();
 startTest();

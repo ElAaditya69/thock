@@ -162,3 +162,8 @@
 - New web/src/face.js: faceMood() picks calm, happy or ouch from the keypress log. It is a pure function with 6 tests (88 in total).
 - Happy (^ ^) after 10 correct keys in a row; ouch (> <) for 0.7 s after a wrong key; otherwise calm.
 - The face sits above the 4-column numbers. Accuracy and consistency got round gold badges that fill with the value.
+
+## Step 19: rain mode and streaks pills (2026-11-20)
+- Two pill switches at the bottom left: rain mode (soft falling rain on a canvas behind the page) and streaks (shows the current and best streak under the words).
+- New web/src/rain.js (pure stepDrops with tests, plus the canvas drawing) and web/src/settings.js (remembers both switches; safe when storage is blocked). 96 tests in total.
+- Clicking a pill gives the keyboard back to the test, so you can keep typing.
