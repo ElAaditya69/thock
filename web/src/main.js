@@ -21,7 +21,8 @@ const el = {
   hint: $('hint'),
   result: $('result'),
   resultList: $('result-list'),
-  time: $('hud-time'),
+  time: $('timer'),
+  resultWpm: $('result-wpm'),
   wpm: $('hud-wpm'),
   raw: $('hud-raw'),
   acc: $('hud-acc'),
@@ -31,6 +32,7 @@ const el = {
 let session = null;
 let wordEls = []; // one element per word, in order
 let timer = null;
+let idleTimer = null;
 
 // ---------- words and caret ----------
 
@@ -100,8 +102,8 @@ const cutOneDecimal = (n) => (Math.floor(n * 10 + 1e-9) / 10).toFixed(1);
 function showResult() {
   clearInterval(timer);
   const r = session.result;
+  el.resultWpm.textContent = String(Math.round(r.wpm));
   const rows = [
-    ['wpm', Math.round(r.wpm)],
     ['raw wpm', Math.round(r.raw)],
     ['accuracy', `${cutOneDecimal(r.accuracy)}%`],
     ['consistency', `${Math.round(r.consistency)}%`],
@@ -121,6 +123,7 @@ function showResult() {
   );
   el.test.hidden = true;
   el.result.hidden = false;
+  document.body.classList.add('done'); // hides the live numbers: the results show them
 }
 
 // ---------- the test ----------
@@ -129,6 +132,7 @@ function refresh() {
   syncWords();
   placeCaretAndScroll();
   updateHud();
+  el.time.classList.toggle('live', session.state === 'running');
   el.hint.style.visibility = session.state === 'idle' ? 'visible' : 'hidden';
   if (session.state === 'finished') showResult();
 }
@@ -136,6 +140,7 @@ function refresh() {
 function startTest() {
   clearInterval(timer);
   session = new TimedSession({ durationMs: DURATION_MS });
+  document.body.classList.remove('typing', 'done');
   wordEls = [];
   el.words.replaceChildren(el.caret);
   el.words.style.transform = '';
@@ -147,6 +152,16 @@ function startTest() {
     refresh();
   }, 100);
 }
+
+// While keys are coming in the caret stays solid and the mouse pointer hides;
+// when you pause the caret blinks, and moving the mouse brings the pointer back.
+function markTyping() {
+  document.body.classList.add('typing');
+  el.caret.classList.add('moving');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => el.caret.classList.remove('moving'), 600);
+}
+window.addEventListener('mousemove', () => document.body.classList.remove('typing'));
 
 window.addEventListener('keydown', (e) => {
   if (e.isComposing) return;
@@ -169,6 +184,7 @@ window.addEventListener('keydown', (e) => {
   } else {
     return; // arrows, shift alone, function keys and so on are ignored
   }
+  markTyping();
   session.tick(); // a key that arrives after time is up ends the test
   refresh();
 });

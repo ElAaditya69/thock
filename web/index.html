@@ -8,7 +8,6 @@
   <body>
     <main id="app">
       <header id="hud">
-        <div class="stat"><span class="label">time</span><span id="hud-time" class="value">30</span></div>
         <div class="stat"><span class="label">wpm</span><span id="hud-wpm" class="value">0</span></div>
         <div class="stat"><span class="label">raw</span><span id="hud-raw" class="value">0</span></div>
         <div class="stat"><span class="label">accuracy</span><span id="hud-acc" class="value">100%</span></div>
@@ -16,16 +15,20 @@
       </header>
 
       <section id="test">
+        <div id="timer">30</div>
         <div id="viewport">
           <div id="words"><div id="caret"></div></div>
         </div>
-        <p id="hint">start typing &middot; tab restarts</p>
+        <p id="hint">start typing &middot; <kbd>tab</kbd> restarts</p>
       </section>
 
       <section id="result" hidden>
-        <h1>results</h1>
+        <div id="result-hero">
+          <span class="label">wpm</span>
+          <span id="result-wpm">0</span>
+        </div>
         <dl id="result-list"></dl>
-        <p class="hint">tab or enter to go again</p>
+        <p class="hint"><kbd>tab</kbd> or <kbd>enter</kbd> to go again</p>
       </section>
     </main>
     <script type="module" src="/src/main.js"></script>
