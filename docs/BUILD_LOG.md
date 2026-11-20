@@ -167,3 +167,7 @@
 - Two pill switches at the bottom left: rain mode (soft falling rain on a canvas behind the page) and streaks (shows the current and best streak under the words).
 - New web/src/rain.js (pure stepDrops with tests, plus the canvas drawing) and web/src/settings.js (remembers both switches; safe when storage is blocked). 96 tests in total.
 - Clicking a pill gives the keyboard back to the test, so you can keep typing.
+
+## Step 20: desktop app with Tauri (2026-11-20)
+- Added Tauri v2 in web/src-tauri: the same web page now runs in a native window titled thock (1100x760, identifier dev.thock.app).
+- Vite is pinned to port 5173 (strictPort) because the desktop window expects that address. `npm run tauri dev` starts the app.
