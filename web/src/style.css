@@ -214,3 +214,47 @@ body.typing .pill { opacity: 0.5; }
   .label { font-size: 0.65rem; letter-spacing: 0.05em; }
   #toggles { left: 14px; bottom: 14px; }
 }
+
+/* ---------- test length, results graph and personal best (steps 21-23) ---------- */
+#lengths { display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 26px; transition: opacity 0.2s; }
+#lengths .label { margin-right: 10px; }
+.opt {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--dim);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.opt:hover { color: var(--text); }
+.opt[aria-pressed='true'] { color: var(--gold); border-bottom-color: var(--gold); }
+body.running #lengths { opacity: 0; pointer-events: none; }
+
+#result-hero { margin-bottom: 18px; }
+#result-wpm { font-size: 5rem; }
+#result-flag {
+  margin-top: 8px;
+  color: var(--bg);
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+#result-flag[hidden] { display: none; }
+
+#result-graph { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; overflow: visible; }
+#result-graph .grid { stroke: var(--line); stroke-width: 1; }
+#result-graph .tick { fill: var(--dim); font-size: 11px; font-family: var(--font); }
+#result-graph .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+#result-graph .wpm { stroke: var(--gold); }
+#result-graph .raw { stroke: var(--dim); stroke-width: 1.5; }
+#result-graph .miss { stroke: var(--wrong); stroke-width: 2; stroke-linecap: round; fill: none; }
+#graph-key { display: flex; justify-content: center; gap: 22px; margin: 10px 0 26px; font-size: 0.8rem; color: var(--dim); }
+#graph-key span::before { content: ''; display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 8px; vertical-align: middle; background: var(--dim); }
+#graph-key .k-wpm::before { background: var(--gold); }
+#graph-key .k-err::before { background: var(--wrong); }
+#result-list { gap: 8px 40px; }

@@ -21,6 +21,13 @@
       </header>
 
       <section id="test">
+        <div id="lengths" role="group" aria-label="test length">
+          <span class="label">time</span>
+          <button type="button" class="opt" data-time="15" tabindex="-1">15</button>
+          <button type="button" class="opt" data-time="30" tabindex="-1">30</button>
+          <button type="button" class="opt" data-time="60" tabindex="-1">60</button>
+          <button type="button" class="opt" data-time="120" tabindex="-1">120</button>
+        </div>
         <div id="timer">30</div>
         <div id="viewport">
           <div id="words"><div id="caret"></div></div>
@@ -33,7 +40,10 @@
         <div id="result-hero">
           <span class="label">wpm</span>
           <span id="result-wpm">0</span>
+          <span id="result-flag" hidden>new personal best</span>
         </div>
+        <svg id="result-graph" role="img" aria-label="speed over time" viewBox="0 0 640 190"></svg>
+        <p id="graph-key"><span class="k-wpm">wpm</span><span class="k-raw">raw</span><span class="k-err">mistakes</span></p>
         <dl id="result-list"></dl>
         <p class="hint"><kbd>tab</kbd> or <kbd>enter</kbd> to go again</p>
       </section>
@@ -41,6 +51,7 @@
     <nav id="toggles">
       <button type="button" id="toggle-rain" class="pill" aria-pressed="false" tabindex="-1">rain mode</button>
       <button type="button" id="toggle-streaks" class="pill" aria-pressed="false" tabindex="-1">streaks</button>
+      <button type="button" id="toggle-sound" class="pill" aria-pressed="false" tabindex="-1">sound</button>
     </nav>
     <script type="module" src="/src/main.js"></script>
   </body>

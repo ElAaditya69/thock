@@ -1,8 +1,10 @@
-// The two switches (rain mode, streaks) are remembered between visits.
+// The switches and the test length are remembered between visits.
 // Storage can be missing or blocked in a browser, so every access is guarded.
 
 const KEY = 'thock-settings';
-const DEFAULTS = { rain: false, streaks: false };
+
+export const LENGTHS = [15, 30, 60, 120]; // test lengths in seconds, as offered by the pills
+export const DEFAULTS = { rain: false, streaks: false, sound: false, time: 30 };
 
 export function loadSettings(storage) {
   try {
@@ -10,6 +12,8 @@ export function loadSettings(storage) {
     return {
       rain: saved?.rain === true,
       streaks: saved?.streaks === true,
+      sound: saved?.sound === true,
+      time: LENGTHS.includes(saved?.time) ? saved.time : DEFAULTS.time,
     };
   } catch {
     return { ...DEFAULTS };
@@ -18,8 +22,9 @@ export function loadSettings(storage) {
 
 export function saveSettings(storage, settings) {
   try {
-    storage.setItem(KEY, JSON.stringify({ rain: settings.rain, streaks: settings.streaks }));
+    const { rain, streaks, sound, time } = settings;
+    storage.setItem(KEY, JSON.stringify({ rain, streaks, sound, time }));
   } catch {
-    // blocked storage: the switches simply start off next time
+    // blocked storage: the settings simply start from the defaults next time
   }
 }

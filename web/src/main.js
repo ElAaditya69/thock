@@ -8,13 +8,26 @@ import { charStates } from './words-view.js';
 import { faceMood } from './face.js';
 import { createRain } from './rain.js';
 import { loadSettings, saveSettings } from './settings.js';
+import { loadHistory, saveHistory, recordResult, bestFor, recentFor } from './history.js';
+import { graphModel, drawGraph, errorsPerSecond } from './graph.js';
+import { createSound } from './sound.js';
 
-// Test length: 30 seconds, or ?time=60 in the address (5 to 300).
-function readDurationMs() {
+// What the browser remembers: settings and past results. Browsers can refuse even
+// the lookup of localStorage, so it is fetched inside try.
+let store = null;
+try { store = window.localStorage; } catch { /* stays null */ }
+const settings = loadSettings(store);
+let history = loadHistory(store);
+
+// Test length: ?time=60 in the address (5 to 300) wins, otherwise the length picked with the pills.
+function urlSeconds() {
   const seconds = Number(new URLSearchParams(location.search).get('time'));
-  return Number.isInteger(seconds) && seconds >= 5 && seconds <= 300 ? seconds * 1000 : 30000;
+  return Number.isInteger(seconds) && seconds >= 5 && seconds <= 300 ? seconds : null;
 }
-const DURATION_MS = readDurationMs();
+let durationMs = (urlSeconds() ?? settings.time) * 1000;
+
+const sound = createSound();
+sound.enabled = settings.sound;
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -35,12 +48,16 @@ const el = {
   ringCons: $('ring-cons'),
   streakNow: $('streak-now'),
   streakBest: $('streak-best'),
+  lengths: $('lengths'),
+  resultFlag: $('result-flag'),
+  resultGraph: $('result-graph'),
 };
 
 let session = null;
 let wordEls = []; // one element per word, in order
 let timer = null;
 let idleTimer = null;
+let resultShown = false;
 
 // ---------- words and caret ----------
 
@@ -113,9 +130,27 @@ function updateHud() {
 const cutOneDecimal = (n) => (Math.floor(n * 10 + 1e-9) / 10).toFixed(1);
 
 function showResult() {
+  if (resultShown) return;
+  resultShown = true;
   clearInterval(timer);
   const r = session.result;
+  const seconds = Math.round(r.durationMs / 1000);
+
+  // Remember the result (a test with no correct word is not worth keeping), then look up the bests.
+  let isBest = false;
+  if (r.wpm > 0) {
+    const entry = { at: Date.now(), seconds, wpm: r.wpm, raw: r.raw, accuracy: r.accuracy, consistency: r.consistency };
+    const out = recordResult(history, entry);
+    history = out.list;
+    isBest = out.isBest;
+    saveHistory(store, history);
+  }
+  const best = bestFor(history, seconds);
+  const recent = recentFor(history, seconds, 5);
+
   el.resultWpm.textContent = String(Math.round(r.wpm));
+  el.resultFlag.hidden = !isBest;
+  drawGraph(el.resultGraph, graphModel(r.perSecond, errorsPerSecond(session.input.events, r.perSecond.length)));
   const rows = [
     ['raw wpm', Math.round(r.raw)],
     ['accuracy', `${cutOneDecimal(r.accuracy)}%`],
@@ -123,7 +158,9 @@ function showResult() {
     ['best streak', r.streak.best],
     ['keys right / wrong', `${r.correctKeys} / ${r.incorrectKeys}`],
     ['letters right / wrong / extra / missed', `${r.chars.correct} / ${r.chars.incorrect} / ${r.chars.extra} / ${r.chars.missed}`],
-    ['time', `${Math.round(r.durationMs / 1000)}s`],
+    ['personal best', best === null ? '\u2013' : `${Math.round(best)} wpm`],
+    [`recent (${seconds}s tests)`, recent.map((x) => Math.round(x.wpm)).join(' \u00b7 ') || '\u2013'],
+    ['time', `${seconds}s`],
   ];
   el.resultList.replaceChildren(
     ...rows.flatMap(([label, value]) => {
@@ -146,13 +183,15 @@ function refresh() {
   placeCaretAndScroll();
   updateHud();
   el.time.classList.toggle('live', session.state === 'running');
+  document.body.classList.toggle('running', session.state === 'running'); // hides the length pills mid-test
   el.hint.style.visibility = session.state === 'idle' ? 'visible' : 'hidden';
   if (session.state === 'finished') showResult();
 }
 
 function startTest() {
   clearInterval(timer);
-  session = new TimedSession({ durationMs: DURATION_MS });
+  session = new TimedSession({ durationMs });
+  resultShown = false;
   document.body.classList.remove('typing', 'done');
   wordEls = [];
   el.words.replaceChildren(el.caret);
@@ -191,9 +230,13 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (e.ctrlKey || e.altKey || e.metaKey) session.deleteWord();
     else session.backspace();
+    sound.play('back');
   } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
     e.preventDefault(); // stops the space bar from scrolling the page
+    const before = session.input.events.length;
     session.press(e.key);
+    const events = session.input.events;
+    if (events.length > before) sound.play(e.key === ' ' ? 'space' : events.at(-1).correct ? 'key' : 'error');
   } else {
     return; // arrows, shift alone, function keys and so on are ignored
   }
@@ -202,30 +245,47 @@ window.addEventListener('keydown', (e) => {
   refresh();
 });
 
-// ---------- the two pill switches (remembered between visits) ----------
+// ---------- the pill switches and the test length (remembered between visits) ----------
 
 const rain = createRain($('rain'));
-let store = null; // browsers can refuse even the lookup of localStorage
-try { store = window.localStorage; } catch { /* stays null */ }
-const settings = loadSettings(store);
+const switches = ['rain', 'streaks', 'sound'];
 
 function applySettings() {
   document.body.classList.toggle('rain', settings.rain);
   document.body.classList.toggle('streaks', settings.streaks);
-  $('toggle-rain').setAttribute('aria-pressed', String(settings.rain));
-  $('toggle-streaks').setAttribute('aria-pressed', String(settings.streaks));
+  for (const key of switches) $(`toggle-${key}`).setAttribute('aria-pressed', String(settings[key]));
+  sound.enabled = settings.sound;
   if (settings.rain) rain.start();
   else rain.stop();
 }
 
-for (const [id, key] of [['toggle-rain', 'rain'], ['toggle-streaks', 'streaks']]) {
-  $(id).addEventListener('click', (e) => {
+for (const key of switches) {
+  $(`toggle-${key}`).addEventListener('click', (e) => {
     settings[key] = !settings[key];
     saveSettings(store, settings);
     applySettings();
+    if (key === 'sound') sound.play('key'); // a sample, so you can hear that it is on
     e.currentTarget.blur(); // keep the keyboard on the test
   });
 }
 
+function showLengths() {
+  for (const b of el.lengths.querySelectorAll('.opt')) {
+    b.setAttribute('aria-pressed', String(Number(b.dataset.time) * 1000 === durationMs));
+  }
+}
+
+for (const b of el.lengths.querySelectorAll('.opt')) {
+  b.addEventListener('click', (e) => {
+    settings.time = Number(b.dataset.time);
+    saveSettings(store, settings);
+    durationMs = settings.time * 1000;
+    showLengths();
+    startTest();
+    e.currentTarget.blur();
+  });
+}
+
 applySettings();
+showLengths();
 startTest();
