@@ -181,3 +181,7 @@
 
 ## Step 23: key sounds (2026-11-21)
 - New web/src/sound.js: soft "thock" sounds made with the browser's audio (no sound files). Different sounds for letters, space, mistakes and backspace; off by default behind a sound pill. 119 tests in total.
+
+## Step 24: app icon, readme and decisions (2026-11-21)
+- App icon drawn as a plain SVG (the face on espresso brown) and turned into every size with `tauri icon`.
+- README rewritten for the web and desktop app; docs/DECISIONS.md has the new decisions, including the open question about the name.
