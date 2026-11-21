@@ -171,3 +171,13 @@
 ## Step 20: desktop app with Tauri (2026-11-20)
 - Added Tauri v2 in web/src-tauri: the same web page now runs in a native window titled thock (1100x760, identifier dev.thock.app).
 - Vite is pinned to port 5173 (strictPort) because the desktop window expects that address. `npm run tauri dev` starts the app.
+
+## Step 21: test length pills and personal bests (2026-11-21)
+- Time pills 15 / 30 / 60 / 120 s above the test, remembered between visits; ?time=N in the address still wins. They fade out while a test runs.
+- New web/src/history.js: saves every result in the browser, keeps personal bests per length and the last five results. A tie at the shown number is not a new best.
+
+## Step 22: results speed graph (2026-11-21)
+- New web/src/graph.js: wpm and raw per second drawn as SVG, with a red cross on seconds that had mistakes. The maths is pure and tested; only drawGraph touches the page.
+
+## Step 23: key sounds (2026-11-21)
+- New web/src/sound.js: soft "thock" sounds made with the browser's audio (no sound files). Different sounds for letters, space, mistakes and backspace; off by default behind a sound pill. 119 tests in total.
