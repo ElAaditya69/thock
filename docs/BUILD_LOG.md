@@ -185,3 +185,7 @@
 ## Step 24: app icon, readme and decisions (2026-11-21)
 - App icon drawn as a plain SVG (the face on espresso brown) and turned into every size with `tauri icon`.
 - README rewritten for the web and desktop app; docs/DECISIONS.md has the new decisions, including the open question about the name.
+
+## Step 25: permanent link on Cloudflare Pages (2026-11-23)
+- The built page is published at https://aaditya69.pages.dev (free). `npm run deploy` in web/ builds and publishes in one go.
+- wrangler needs Node 22 or older, so the script runs it with a temporary Node 22 (`npx -p node@22`) while the Mac stays on Node 26.

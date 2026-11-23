@@ -42,3 +42,12 @@ Run all tests from the project folder with `npm test`.
     cloudflared tunnel --url http://localhost:4173
 
 The tunnel prints an address like `https://something.trycloudflare.com`. It stops when you close the terminal.
+
+## Publish it
+
+The page is hosted on Cloudflare Pages at https://aaditya69.pages.dev. To publish a new version:
+
+    cd web
+    npm run deploy
+
+The command runs wrangler with a temporary Node 22, because wrangler does not run on Node 26. The first time on a new computer, log in with `npx --yes -p node@22 -p wrangler@4 wrangler login`.
