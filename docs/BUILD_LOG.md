@@ -189,3 +189,12 @@
 ## Step 25: permanent link on Cloudflare Pages (2026-11-23)
 - The built page is published at https://aaditya69.pages.dev (free). `npm run deploy` in web/ builds and publishes in one go.
 - wrangler needs Node 22 or older, so the script runs it with a temporary Node 22 (`npx -p node@22`) while the Mac stays on Node 26.
+
+## Step 26: words mode, punctuation, numbers and a 1000-word list
+
+- Added a words mode (10 / 25 / 50 / 100 words). The clock counts up and the test ends when the last word is typed. The result shows the time taken.
+- Added punctuation (capitals, commas, quotes, brackets, sentence endings) and numbers toggles through a seeded decorator in core/words.js.
+- Added an english-1000 word list next to english-200.
+- Added an options bar that hides while typing. Settings are validated and saved, and old saved settings still load.
+- Personal bests and history are now stored per kind (e.g. words:25+p+n@english-1000). Old per-seconds entries are upgraded to time:N.
+- 141 tests pass.

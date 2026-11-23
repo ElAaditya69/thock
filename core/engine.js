@@ -3,7 +3,7 @@
 //
 //   import { TimedSession } from '../core/engine.js';
 
-export { loadWordList, createRng, generateWords } from './words.js';
+export { loadWordList, createRng, generateWords, createDecorator, LIST_NAMES } from './words.js';
 export { TypingInput, MAX_EXTRA_CHARS } from './input.js';
 export { wpm, rawWpm, accuracy, computeStats } from './stats.js';
 export { perSecond, consistency, charBreakdown } from './analysis.js';

@@ -1,34 +1,47 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadSettings, saveSettings, DEFAULTS } from '../src/settings.js';
+import { loadSettings, saveSettings, DEFAULTS, AMOUNTS } from '../src/settings.js';
 
 const memory = (initial = {}) => {
   const data = { ...initial };
-  return { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = v; }, data };
+  return { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = v; } };
 };
 
-test('nothing saved: the defaults (switches off, 30 seconds)', () => {
-  assert.deepEqual(loadSettings(memory()), { rain: false, streaks: false, sound: false, time: 30 });
+test('nothing saved: the defaults (switches off, time mode, 30 seconds, 200 words list)', () => {
+  assert.deepEqual(loadSettings(memory()), {
+    rain: false, streaks: false, sound: false,
+    mode: 'time', time: 30, words: 25, punctuation: false, numbers: false, list: 'english-200',
+  });
 });
 
 test('saved settings come back', () => {
   const s = memory();
-  saveSettings(s, { rain: true, streaks: false, sound: true, time: 60 });
-  assert.deepEqual(loadSettings(s), { rain: true, streaks: false, sound: true, time: 60 });
+  const mine = {
+    rain: true, streaks: false, sound: true,
+    mode: 'words', time: 60, words: 50, punctuation: true, numbers: true, list: 'english-1000',
+  };
+  saveSettings(s, mine);
+  assert.deepEqual(loadSettings(s), mine);
 });
 
-test('settings saved by an older version (no sound, no time) still load', () => {
-  const s = memory({ 'thock-settings': '{"rain":true,"streaks":true}' });
-  assert.deepEqual(loadSettings(s), { rain: true, streaks: true, sound: false, time: 30 });
+test('settings saved by an older version still load, new options at their defaults', () => {
+  const s = memory({ 'thock-settings': '{"rain":true,"streaks":true,"sound":true,"time":60}' });
+  assert.deepEqual(loadSettings(s), { ...DEFAULTS, rain: true, streaks: true, sound: true, time: 60 });
 });
 
 test('garbage in storage falls back to the defaults', () => {
   assert.deepEqual(loadSettings(memory({ 'thock-settings': '{nope' })), DEFAULTS);
   assert.deepEqual(loadSettings(memory({ 'thock-settings': '{"rain":"yes","time":7}' })), DEFAULTS);
+  assert.deepEqual(loadSettings(memory({ 'thock-settings': '{"mode":"zen","words":7,"list":"klingon"}' })), DEFAULTS);
+});
+
+test('every offered amount is accepted', () => {
+  for (const time of AMOUNTS.time) assert.equal(loadSettings(memory({ 'thock-settings': JSON.stringify({ time }) })).time, time);
+  for (const words of AMOUNTS.words) assert.equal(loadSettings(memory({ 'thock-settings': JSON.stringify({ words }) })).words, words);
 });
 
 test('blocked storage never throws', () => {
   const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
   assert.deepEqual(loadSettings(blocked), DEFAULTS);
-  assert.doesNotThrow(() => saveSettings(blocked, { rain: true, streaks: true, sound: true, time: 15 }));
+  assert.doesNotThrow(() => saveSettings(blocked, DEFAULTS));
 });

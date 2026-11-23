@@ -21,12 +21,17 @@
       </header>
 
       <section id="test">
-        <div id="lengths" role="group" aria-label="test length">
-          <span class="label">time</span>
-          <button type="button" class="opt" data-time="15" tabindex="-1">15</button>
-          <button type="button" class="opt" data-time="30" tabindex="-1">30</button>
-          <button type="button" class="opt" data-time="60" tabindex="-1">60</button>
-          <button type="button" class="opt" data-time="120" tabindex="-1">120</button>
+        <div id="options" role="group" aria-label="test options">
+          <button type="button" class="opt" data-toggle="punctuation" aria-pressed="false" tabindex="-1">@ punctuation</button>
+          <button type="button" class="opt" data-toggle="numbers" aria-pressed="false" tabindex="-1"># numbers</button>
+          <span class="sep"></span>
+          <button type="button" class="opt" data-mode="time" aria-pressed="false" tabindex="-1">time</button>
+          <button type="button" class="opt" data-mode="words" aria-pressed="false" tabindex="-1">words</button>
+          <span class="sep"></span>
+          <span id="amounts"></span>
+          <span class="sep"></span>
+          <button type="button" class="opt" data-list="english-200" aria-pressed="false" tabindex="-1">200</button>
+          <button type="button" class="opt" data-list="english-1000" aria-pressed="false" tabindex="-1">1k</button>
         </div>
         <div id="timer">30</div>
         <div id="viewport">

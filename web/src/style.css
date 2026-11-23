@@ -216,8 +216,9 @@ body.typing .pill { opacity: 0.5; }
 }
 
 /* ---------- test length, results graph and personal best (steps 21-23) ---------- */
-#lengths { display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 26px; transition: opacity 0.2s; }
-#lengths .label { margin-right: 10px; }
+#options { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 2px; margin-bottom: 26px; transition: opacity 0.2s; }
+#amounts { display: contents; }
+.sep { width: 2px; height: 16px; margin: 0 10px; border-radius: 1px; background: var(--line); }
 .opt {
   font: inherit;
   font-size: 0.9rem;
@@ -231,7 +232,7 @@ body.typing .pill { opacity: 0.5; }
 }
 .opt:hover { color: var(--text); }
 .opt[aria-pressed='true'] { color: var(--gold); border-bottom-color: var(--gold); }
-body.running #lengths { opacity: 0; pointer-events: none; }
+body.running #options { opacity: 0; pointer-events: none; }
 
 #result-hero { margin-bottom: 18px; }
 #result-wpm { font-size: 5rem; }

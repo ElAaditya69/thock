@@ -1,10 +1,22 @@
-// The switches and the test length are remembered between visits.
+// The switches and the test options are remembered between visits.
 // Storage can be missing or blocked in a browser, so every access is guarded.
 
 const KEY = 'thock-settings';
 
-export const LENGTHS = [15, 30, 60, 120]; // test lengths in seconds, as offered by the pills
-export const DEFAULTS = { rain: false, streaks: false, sound: false, time: 30 };
+export const MODES = ['time', 'words'];
+export const AMOUNTS = { time: [15, 30, 60, 120], words: [10, 25, 50, 100] }; // seconds, or words
+export const LISTS = ['english-200', 'english-1000'];
+export const DEFAULTS = {
+  rain: false,
+  streaks: false,
+  sound: false,
+  mode: 'time',
+  time: 30,
+  words: 25,
+  punctuation: false,
+  numbers: false,
+  list: 'english-200',
+};
 
 export function loadSettings(storage) {
   try {
@@ -13,7 +25,12 @@ export function loadSettings(storage) {
       rain: saved?.rain === true,
       streaks: saved?.streaks === true,
       sound: saved?.sound === true,
-      time: LENGTHS.includes(saved?.time) ? saved.time : DEFAULTS.time,
+      mode: MODES.includes(saved?.mode) ? saved.mode : DEFAULTS.mode,
+      time: AMOUNTS.time.includes(saved?.time) ? saved.time : DEFAULTS.time,
+      words: AMOUNTS.words.includes(saved?.words) ? saved.words : DEFAULTS.words,
+      punctuation: saved?.punctuation === true,
+      numbers: saved?.numbers === true,
+      list: LISTS.includes(saved?.list) ? saved.list : DEFAULTS.list,
     };
   } catch {
     return { ...DEFAULTS };
@@ -22,8 +39,9 @@ export function loadSettings(storage) {
 
 export function saveSettings(storage, settings) {
   try {
-    const { rain, streaks, sound, time } = settings;
-    storage.setItem(KEY, JSON.stringify({ rain, streaks, sound, time }));
+    const out = {};
+    for (const key of Object.keys(DEFAULTS)) out[key] = settings[key];
+    storage.setItem(KEY, JSON.stringify(out));
   } catch {
     // blocked storage: the settings simply start from the defaults next time
   }
