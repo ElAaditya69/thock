@@ -9,18 +9,18 @@ const memory = (initial = {}) => {
 
 test('nothing saved: the defaults (switches off, time mode, 30 seconds, 200 words list)', () => {
   assert.deepEqual(loadSettings(memory()), {
-    rain: false, streaks: false, sound: false,
+    ambience: 'off', streaks: false, sound: false,
     mode: 'time', time: 30, words: 25, punctuation: false, numbers: false, list: 'english-200',
-    face: true, stats: true, size: 'm', caret: 'underline',
+    face: true, stats: true, size: 'm', caret: 'underline', theme: 'espresso',
   });
 });
 
 test('saved settings come back', () => {
   const s = memory();
   const mine = {
-    rain: true, streaks: false, sound: true,
+    ambience: 'snow', streaks: false, sound: true,
     mode: 'words', time: 60, words: 50, punctuation: true, numbers: true, list: 'english-1000',
-    face: false, stats: false, size: 'l', caret: 'block',
+    face: false, stats: false, size: 'l', caret: 'block', theme: 'paper',
   };
   saveSettings(s, mine);
   assert.deepEqual(loadSettings(s), mine);
@@ -28,7 +28,7 @@ test('saved settings come back', () => {
 
 test('settings saved by an older version still load, new options at their defaults', () => {
   const s = memory({ 'thock-settings': '{"rain":true,"streaks":true,"sound":true,"time":60}' });
-  assert.deepEqual(loadSettings(s), { ...DEFAULTS, rain: true, streaks: true, sound: true, time: 60 });
+  assert.deepEqual(loadSettings(s), { ...DEFAULTS, ambience: 'rain', streaks: true, sound: true, time: 60 });
 });
 
 test('garbage in storage falls back to the defaults', () => {
@@ -41,6 +41,12 @@ test('face, live numbers, size and caret: defaults, and bad values fall back', (
   const s = memory({ 'thock-settings': '{"face":false,"size":"huge","caret":"spark"}' });
   assert.deepEqual(loadSettings(s), { ...DEFAULTS, face: false });
   assert.equal(loadSettings(memory({ 'thock-settings': '{"stats":false}' })).stats, false);
+});
+
+test('ambience and theme: bad values fall back, an explicit ambience beats the old rain switch', () => {
+  assert.deepEqual(loadSettings(memory({ 'thock-settings': '{"ambience":"fog","theme":"neon"}' })), DEFAULTS);
+  assert.equal(loadSettings(memory({ 'thock-settings': '{"ambience":"stars","rain":true}' })).ambience, 'stars');
+  assert.equal(loadSettings(memory({ 'thock-settings': '{"ambience":"embers"}' })).ambience, 'embers');
 });
 
 test('every offered amount is accepted', () => {

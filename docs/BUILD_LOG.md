@@ -205,3 +205,10 @@
 - Bigger, wider text with more room around it, and a small top bar with the name and a gear button.
 - New settings panel (gear or esc): key sounds, rain, streak counter, face on/off, live numbers on/off, text size, caret style (underline / block / bar). The bottom-left pills are gone.
 - 142 tests pass.
+
+## Step 28: ambience options and colour themes
+
+- Ambience replaces the rain switch: off, rain, snow, embers or stars. Old "rain on" settings carry over.
+- Five themes: espresso, midnight, forest, rose and paper (light). The page, face, rings and particles all follow the theme.
+- Both live in the settings panel and are remembered between visits.
+- 150 tests pass.

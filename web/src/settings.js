@@ -6,10 +6,12 @@ const KEY = 'thock-settings';
 export const MODES = ['time', 'words'];
 export const AMOUNTS = { time: [15, 30, 60, 120], words: [10, 25, 50, 100] }; // seconds, or words
 export const LISTS = ['english-200', 'english-1000'];
+export const AMBIENCES = ['off', 'rain', 'snow', 'embers', 'stars'];
+export const THEMES = ['espresso', 'midnight', 'forest', 'rose', 'paper'];
 export const SIZES = ['s', 'm', 'l'];
 export const CARETS = ['underline', 'block', 'bar'];
 export const DEFAULTS = {
-  rain: false,
+  ambience: 'off',
   streaks: false,
   sound: false,
   mode: 'time',
@@ -22,13 +24,15 @@ export const DEFAULTS = {
   stats: true,
   size: 'm',
   caret: 'underline',
+  theme: 'espresso',
 };
 
 export function loadSettings(storage) {
   try {
     const saved = JSON.parse(storage.getItem(KEY));
     return {
-      rain: saved?.rain === true,
+      // older versions saved a rain on/off switch
+      ambience: AMBIENCES.includes(saved?.ambience) ? saved.ambience : saved?.rain === true ? 'rain' : DEFAULTS.ambience,
       streaks: saved?.streaks === true,
       sound: saved?.sound === true,
       mode: MODES.includes(saved?.mode) ? saved.mode : DEFAULTS.mode,
@@ -41,6 +45,7 @@ export function loadSettings(storage) {
       stats: saved?.stats !== false,
       size: SIZES.includes(saved?.size) ? saved.size : DEFAULTS.size,
       caret: CARETS.includes(saved?.caret) ? saved.caret : DEFAULTS.caret,
+      theme: THEMES.includes(saved?.theme) ? saved.theme : DEFAULTS.theme,
     };
   } catch {
     return { ...DEFAULTS };

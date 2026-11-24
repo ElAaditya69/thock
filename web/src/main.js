@@ -6,7 +6,7 @@ import './style.css';
 import { TimedSession, loadWordList } from '../../core/engine.js';
 import { charStates } from './words-view.js';
 import { faceMood } from './face.js';
-import { createRain } from './rain.js';
+import { createAmbient } from './ambient.js';
 import { loadSettings, saveSettings, AMOUNTS } from './settings.js';
 import { loadHistory, saveHistory, recordResult, bestFor, recentFor, makeKind, describeKind } from './history.js';
 import { graphModel, drawGraph, errorsPerSecond } from './graph.js';
@@ -283,19 +283,18 @@ window.addEventListener('keydown', (e) => {
 
 // ---------- settings panel (remembered between visits) ----------
 
-const rain = createRain($('rain'));
+const ambient = createAmbient($('rain'));
 
 function applySettings() {
   const body = document.body;
-  body.classList.toggle('rain', settings.rain);
+  body.dataset.theme = settings.theme;
   body.classList.toggle('streaks', settings.streaks);
   body.classList.toggle('no-face', !settings.face);
   body.classList.toggle('no-stats', !settings.stats);
   body.dataset.size = settings.size;
   body.dataset.caret = settings.caret;
   sound.enabled = settings.sound;
-  if (settings.rain) rain.start();
-  else rain.stop();
+  ambient.set(settings.ambience); // after the theme, which sets the particle colour
   for (const row of el.panel.querySelectorAll('.row')) {
     for (const b of row.querySelectorAll('button')) {
       b.setAttribute('aria-pressed', String(b.dataset.value === String(settings[row.dataset.key])));
