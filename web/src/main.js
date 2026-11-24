@@ -52,6 +52,8 @@ const el = {
   amounts: $('amounts'),
   resultFlag: $('result-flag'),
   resultGraph: $('result-graph'),
+  settings: $('settings'),
+  panel: $('panel'),
 };
 
 let session = null;
@@ -106,10 +108,16 @@ function placeCaretAndScroll() {
   const at = input.current.length;
   const onLetter = at < letters.length;
   const ref = onLetter ? letters[at] : letters[letters.length - 1];
-  el.caret.style.width = `${ref.offsetWidth}px`;
-  el.caret.style.transform = `translate(${ref.offsetLeft + (onLetter ? 0 : ref.offsetWidth)}px, ${
-    ref.offsetTop + ref.offsetHeight
-  }px)`;
+  const x = ref.offsetLeft + (onLetter ? 0 : ref.offsetWidth);
+  if (settings.caret === 'underline') {
+    el.caret.style.width = `${ref.offsetWidth}px`;
+    el.caret.style.height = '';
+    el.caret.style.transform = `translate(${x}px, ${ref.offsetTop + ref.offsetHeight}px)`;
+  } else {
+    el.caret.style.width = settings.caret === 'bar' ? '' : `${ref.offsetWidth}px`;
+    el.caret.style.height = `${ref.offsetHeight}px`;
+    el.caret.style.transform = `translate(${x}px, ${ref.offsetTop}px)`;
+  }
 }
 
 // ---------- numbers ----------
@@ -239,6 +247,12 @@ window.addEventListener('mousemove', () => document.body.classList.remove('typin
 
 window.addEventListener('keydown', (e) => {
   if (e.isComposing) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    setPanel(el.settings.hidden);
+    return;
+  }
+  if (!el.settings.hidden) return; // the settings panel is open: keys do not reach the test
   if (e.key === 'Tab') {
     e.preventDefault();
     startTest();
@@ -267,29 +281,51 @@ window.addEventListener('keydown', (e) => {
   refresh();
 });
 
-// ---------- the pill switches and the test length (remembered between visits) ----------
+// ---------- settings panel (remembered between visits) ----------
 
 const rain = createRain($('rain'));
-const switches = ['rain', 'streaks', 'sound'];
 
 function applySettings() {
-  document.body.classList.toggle('rain', settings.rain);
-  document.body.classList.toggle('streaks', settings.streaks);
-  for (const key of switches) $(`toggle-${key}`).setAttribute('aria-pressed', String(settings[key]));
+  const body = document.body;
+  body.classList.toggle('rain', settings.rain);
+  body.classList.toggle('streaks', settings.streaks);
+  body.classList.toggle('no-face', !settings.face);
+  body.classList.toggle('no-stats', !settings.stats);
+  body.dataset.size = settings.size;
+  body.dataset.caret = settings.caret;
   sound.enabled = settings.sound;
   if (settings.rain) rain.start();
   else rain.stop();
+  for (const row of el.panel.querySelectorAll('.row')) {
+    for (const b of row.querySelectorAll('button')) {
+      b.setAttribute('aria-pressed', String(b.dataset.value === String(settings[row.dataset.key])));
+    }
+  }
 }
 
-for (const key of switches) {
-  $(`toggle-${key}`).addEventListener('click', (e) => {
-    settings[key] = !settings[key];
-    saveSettings(store, settings);
-    applySettings();
-    if (key === 'sound') sound.play('key'); // a sample, so you can hear that it is on
-    e.currentTarget.blur(); // keep the keyboard on the test
-  });
+function setPanel(open) {
+  el.settings.hidden = !open;
+  document.body.classList.toggle('panel-open', open);
 }
+
+$('gear').addEventListener('click', (e) => {
+  setPanel(el.settings.hidden);
+  e.currentTarget.blur();
+});
+el.settings.addEventListener('click', (e) => {
+  if (e.target === el.settings) return setPanel(false); // a click outside the card closes it
+  const b = e.target.closest('button');
+  const row = e.target.closest('.row');
+  if (!b || !row) return;
+  const key = row.dataset.key;
+  const v = b.dataset.value;
+  settings[key] = v === 'true' ? true : v === 'false' ? false : v;
+  saveSettings(store, settings);
+  applySettings();
+  if (key === 'sound' && settings.sound) sound.play('key'); // a sample, so you can hear that it is on
+  if (session.state !== 'finished') refresh(); // text size and caret change where the caret sits
+  b.blur();
+});
 
 // The options row: punctuation, numbers, time or words, how many, and which word list.
 function showOptions() {

@@ -8,8 +8,11 @@
   --wrong: #d3735f;
   --extra: #9c4a3c;
   --font: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-  --line-height: 2.6rem;
+  --line-height: 3.1rem;
+  --font-size: 2.05rem;
 }
+body[data-size='s'] { --line-height: 2.5rem; --font-size: 1.6rem; }
+body[data-size='l'] { --line-height: 3.8rem; --font-size: 2.55rem; }
 
 * { box-sizing: border-box; }
 
@@ -35,7 +38,7 @@ kbd {
 
 #app {
   min-height: 100vh;
-  max-width: 920px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0 32px 6vh;
   display: flex;
@@ -49,7 +52,7 @@ kbd {
   grid-template-columns: repeat(4, 1fr);
   max-width: 640px;
   width: 100%;
-  margin: 0 auto 64px;
+  margin: 0 auto;
   text-align: center;
 }
 .stat { display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -76,7 +79,7 @@ kbd {
 }
 #words {
   position: relative;
-  font-size: 1.75rem;
+  font-size: var(--font-size);
   line-height: var(--line-height);
   transition: transform 0.14s ease-out;
   user-select: none;
@@ -111,7 +114,7 @@ kbd {
 }
 
 /* ---------- results ---------- */
-body.done #hud { display: none; }
+body.done #stage { display: none; }
 #result { text-align: center; }
 #result-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 40px; }
 #result-wpm { font-size: 6rem; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
@@ -127,8 +130,8 @@ body.done #hud { display: none; }
 #result-list dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 640px) {
-  #words { font-size: 1.3rem; }
-  :root { --line-height: 2.1rem; }
+  #words { font-size: 1.35rem; }
+  :root, body[data-size] { --line-height: 2.2rem; --font-size: 1.35rem; }
   .value { font-size: 1.5rem; }
   #result-wpm { font-size: 4.5rem; }
 }
@@ -194,25 +197,8 @@ body.rain #rain { display: block; }
 #streak-line b { color: var(--gold); font-weight: 400; font-variant-numeric: tabular-nums; }
 body.streaks #streak-line { display: block; }
 
-#toggles { position: fixed; left: 20px; bottom: 20px; display: flex; gap: 8px; z-index: 2; }
-.pill {
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--dim);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
-}
-.pill:hover { color: var(--text); border-color: var(--dim); }
-.pill[aria-pressed='true'] { color: var(--bg); background: var(--gold); border-color: var(--gold); }
-body.typing .pill { opacity: 0.5; }
-
 @media (max-width: 640px) {
   .label { font-size: 0.65rem; letter-spacing: 0.05em; }
-  #toggles { left: 14px; bottom: 14px; }
 }
 
 /* ---------- test length, results graph and personal best (steps 21-23) ---------- */
@@ -259,3 +245,41 @@ body.running #options { opacity: 0; pointer-events: none; }
 #graph-key .k-wpm::before { background: var(--gold); }
 #graph-key .k-err::before { background: var(--wrong); }
 #result-list { gap: 8px 40px; }
+
+/* ---------- step 27: calm idle screen, top bar, settings panel ---------- */
+#bar { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 30px; z-index: 3; transition: opacity 0.3s; }
+#brand { font-size: 1.15rem; letter-spacing: 0.08em; color: var(--dim); }
+#gear { display: grid; place-items: center; width: 38px; height: 38px; color: var(--dim); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color 0.15s, background 0.15s; }
+#gear:hover { color: var(--text); background: rgba(232, 222, 200, 0.08); }
+body.running #bar { opacity: 0.15; }
+body.running #bar:hover { opacity: 1; }
+
+/* The face and the numbers only show once you start typing; their room is kept so nothing jumps. */
+#stage { height: 230px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; margin-bottom: 28px; opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; pointer-events: none; }
+body.running #stage { opacity: 1; transform: none; }
+#face { width: 84px; height: 84px; margin: 0 auto 22px; gap: 8px; }
+#face .eyes { font-size: 1.3rem; }
+body.no-face #face { visibility: hidden; }
+body.no-stats #hud { visibility: hidden; }
+#hud { margin: 0 auto; }
+.dial { width: 70px; height: 70px; }
+.value { font-size: 1.7rem; }
+.ring .value { font-size: 1.1rem; }
+
+#options { margin-bottom: 34px; }
+#timer { margin-bottom: 18px; }
+#hint { margin-top: 44px; }
+
+#caret { transition: transform 0.09s ease-out, width 0.09s ease-out, height 0.09s ease-out; }
+body[data-caret='block'] #caret { margin-top: 0; height: auto; border-radius: 3px; background: rgba(216, 166, 87, 0.3); box-shadow: none; }
+body[data-caret='bar'] #caret { margin-top: 0; width: 3px; border-radius: 2px; }
+
+#settings { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(18, 15, 12, 0.72); backdrop-filter: blur(3px); }
+#settings[hidden] { display: none; }
+#panel { width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 26px 30px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5); }
+#panel h2 { margin: 0 0 14px; font-size: 1rem; font-weight: 400; letter-spacing: 0.12em; color: var(--gold); }
+#panel .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+#panel .row > span:first-child { color: var(--text); font-size: 0.92rem; }
+#panel .choices { display: flex; gap: 2px; }
+#panel .hint { margin: 18px 0 0; }
+body.panel-open { cursor: auto; }

@@ -11,6 +11,7 @@ test('nothing saved: the defaults (switches off, time mode, 30 seconds, 200 word
   assert.deepEqual(loadSettings(memory()), {
     rain: false, streaks: false, sound: false,
     mode: 'time', time: 30, words: 25, punctuation: false, numbers: false, list: 'english-200',
+    face: true, stats: true, size: 'm', caret: 'underline',
   });
 });
 
@@ -19,6 +20,7 @@ test('saved settings come back', () => {
   const mine = {
     rain: true, streaks: false, sound: true,
     mode: 'words', time: 60, words: 50, punctuation: true, numbers: true, list: 'english-1000',
+    face: false, stats: false, size: 'l', caret: 'block',
   };
   saveSettings(s, mine);
   assert.deepEqual(loadSettings(s), mine);
@@ -33,6 +35,12 @@ test('garbage in storage falls back to the defaults', () => {
   assert.deepEqual(loadSettings(memory({ 'thock-settings': '{nope' })), DEFAULTS);
   assert.deepEqual(loadSettings(memory({ 'thock-settings': '{"rain":"yes","time":7}' })), DEFAULTS);
   assert.deepEqual(loadSettings(memory({ 'thock-settings': '{"mode":"zen","words":7,"list":"klingon"}' })), DEFAULTS);
+});
+
+test('face, live numbers, size and caret: defaults, and bad values fall back', () => {
+  const s = memory({ 'thock-settings': '{"face":false,"size":"huge","caret":"spark"}' });
+  assert.deepEqual(loadSettings(s), { ...DEFAULTS, face: false });
+  assert.equal(loadSettings(memory({ 'thock-settings': '{"stats":false}' })).stats, false);
 });
 
 test('every offered amount is accepted', () => {

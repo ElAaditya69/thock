@@ -6,6 +6,8 @@ const KEY = 'thock-settings';
 export const MODES = ['time', 'words'];
 export const AMOUNTS = { time: [15, 30, 60, 120], words: [10, 25, 50, 100] }; // seconds, or words
 export const LISTS = ['english-200', 'english-1000'];
+export const SIZES = ['s', 'm', 'l'];
+export const CARETS = ['underline', 'block', 'bar'];
 export const DEFAULTS = {
   rain: false,
   streaks: false,
@@ -16,6 +18,10 @@ export const DEFAULTS = {
   punctuation: false,
   numbers: false,
   list: 'english-200',
+  face: true,
+  stats: true,
+  size: 'm',
+  caret: 'underline',
 };
 
 export function loadSettings(storage) {
@@ -31,6 +37,10 @@ export function loadSettings(storage) {
       punctuation: saved?.punctuation === true,
       numbers: saved?.numbers === true,
       list: LISTS.includes(saved?.list) ? saved.list : DEFAULTS.list,
+      face: saved?.face !== false,
+      stats: saved?.stats !== false,
+      size: SIZES.includes(saved?.size) ? saved.size : DEFAULTS.size,
+      caret: CARETS.includes(saved?.caret) ? saved.caret : DEFAULTS.caret,
     };
   } catch {
     return { ...DEFAULTS };

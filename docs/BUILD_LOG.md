@@ -198,3 +198,10 @@
 - Added an options bar that hides while typing. Settings are validated and saved, and old saved settings still load.
 - Personal bests and history are now stored per kind (e.g. words:25+p+n@english-1000). Old per-seconds entries are upgraded to time:N.
 - 141 tests pass.
+
+## Step 27: calm start screen and settings panel
+
+- The face and live numbers now fade in only while typing; the start screen shows just the options and the words.
+- Bigger, wider text with more room around it, and a small top bar with the name and a gear button.
+- New settings panel (gear or esc): key sounds, rain, streak counter, face on/off, live numbers on/off, text size, caret style (underline / block / bar). The bottom-left pills are gone.
+- 142 tests pass.

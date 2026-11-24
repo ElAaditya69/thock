@@ -7,7 +7,14 @@
   </head>
   <body>
     <canvas id="rain" aria-hidden="true"></canvas>
+    <header id="bar">
+      <span id="brand">thock</span>
+      <button type="button" id="gear" aria-label="settings" title="settings (esc)" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </header>
     <main id="app">
+      <div id="stage">
       <div id="face" class="calm" aria-hidden="true">
         <span class="eyes"></span>
         <span class="mouth"></span>
@@ -19,6 +26,7 @@
         <div class="stat"><span class="label">accuracy</span><span id="ring-acc" class="dial ring"><span id="hud-acc" class="value">100%</span></span></div>
         <div class="stat"><span class="label">consistency</span><span id="ring-cons" class="dial ring"><span id="hud-cons" class="value">&ndash;</span></span></div>
       </header>
+      </div>
 
       <section id="test">
         <div id="options" role="group" aria-label="test options">
@@ -53,11 +61,19 @@
         <p class="hint"><kbd>tab</kbd> or <kbd>enter</kbd> to go again</p>
       </section>
     </main>
-    <nav id="toggles">
-      <button type="button" id="toggle-rain" class="pill" aria-pressed="false" tabindex="-1">rain mode</button>
-      <button type="button" id="toggle-streaks" class="pill" aria-pressed="false" tabindex="-1">streaks</button>
-      <button type="button" id="toggle-sound" class="pill" aria-pressed="false" tabindex="-1">sound</button>
-    </nav>
+    <div id="settings" hidden>
+      <div id="panel" role="dialog" aria-label="settings">
+        <h2>settings</h2>
+        <div class="row" data-key="sound"><span>key sounds</span><span class="choices"><button type="button" class="opt" data-value="true" tabindex="-1">on</button><button type="button" class="opt" data-value="false" tabindex="-1">off</button></span></div>
+        <div class="row" data-key="rain"><span>rain mode</span><span class="choices"><button type="button" class="opt" data-value="true" tabindex="-1">on</button><button type="button" class="opt" data-value="false" tabindex="-1">off</button></span></div>
+        <div class="row" data-key="streaks"><span>streak counter</span><span class="choices"><button type="button" class="opt" data-value="true" tabindex="-1">on</button><button type="button" class="opt" data-value="false" tabindex="-1">off</button></span></div>
+        <div class="row" data-key="face"><span>face while typing</span><span class="choices"><button type="button" class="opt" data-value="true" tabindex="-1">on</button><button type="button" class="opt" data-value="false" tabindex="-1">off</button></span></div>
+        <div class="row" data-key="stats"><span>live numbers</span><span class="choices"><button type="button" class="opt" data-value="true" tabindex="-1">on</button><button type="button" class="opt" data-value="false" tabindex="-1">off</button></span></div>
+        <div class="row" data-key="size"><span>text size</span><span class="choices"><button type="button" class="opt" data-value="s" tabindex="-1">small</button><button type="button" class="opt" data-value="m" tabindex="-1">medium</button><button type="button" class="opt" data-value="l" tabindex="-1">large</button></span></div>
+        <div class="row" data-key="caret"><span>caret</span><span class="choices"><button type="button" class="opt" data-value="underline" tabindex="-1">underline</button><button type="button" class="opt" data-value="block" tabindex="-1">block</button><button type="button" class="opt" data-value="bar" tabindex="-1">bar</button></span></div>
+        <p class="hint"><kbd>esc</kbd> closes</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
